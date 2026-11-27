@@ -15,8 +15,8 @@
 | Key | Action |
 |---|---|
 | F6 / F7 | previous / next skin |
-| F8 | random unlocked skin |
-| F9 | random favourite |
+| F10 | random unlocked skin |
+| F11 | random favourite |
 
 Other players with the mod see the change. Players without it see a short `HOSKIN …` line in chat.
 
