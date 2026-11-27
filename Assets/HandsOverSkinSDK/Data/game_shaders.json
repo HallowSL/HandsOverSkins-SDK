@@ -1,0 +1,750 @@
+{
+ "Dissolve/SH_Dissolve_Lit5": [
+  {
+   "name": "_BaseMap",
+   "type": "Texture",
+   "description": "Base Map"
+  },
+  {
+   "name": "_BaseColor",
+   "type": "Color",
+   "description": "Base Color"
+  },
+  {
+   "name": "_BumpMap",
+   "type": "Texture",
+   "description": "Normal Map"
+  },
+  {
+   "name": "_BumpScale",
+   "type": "Float",
+   "description": "Normal Scale"
+  },
+  {
+   "name": "_MetallicGlossMap",
+   "type": "Texture",
+   "description": "Metallic Map"
+  },
+  {
+   "name": "_Metallic",
+   "type": "Range",
+   "description": "Metallic"
+  },
+  {
+   "name": "_Smoothness",
+   "type": "Range",
+   "description": "Smoothness"
+  },
+  {
+   "name": "_OcclusionStrength",
+   "type": "Range",
+   "description": "Occlusion Strength"
+  },
+  {
+   "name": "_EmissionMap",
+   "type": "Texture",
+   "description": "Emission Map"
+  },
+  {
+   "name": "_EmissionColor",
+   "type": "Color",
+   "description": "Emission Color"
+  },
+  {
+   "name": "_NoiseMap",
+   "type": "Texture",
+   "description": "Noise Map"
+  },
+  {
+   "name": "_NoiseScale",
+   "type": "Range",
+   "description": "Noise Scale"
+  },
+  {
+   "name": "_NoiseSharpness",
+   "type": "Range",
+   "description": "Noise Contrast"
+  },
+  {
+   "name": "_DissolveAmount",
+   "type": "Range",
+   "description": "Amount"
+  },
+  {
+   "name": "_EdgeWidth",
+   "type": "Range",
+   "description": "Width"
+  },
+  {
+   "name": "_EdgeSoftness",
+   "type": "Range",
+   "description": "Softness"
+  },
+  {
+   "name": "_EdgeIntensity",
+   "type": "Range",
+   "description": "Intensity"
+  },
+  {
+   "name": "_EdgeColor",
+   "type": "Color",
+   "description": "Color"
+  },
+  {
+   "name": "_CharWidth",
+   "type": "Range",
+   "description": "Width"
+  },
+  {
+   "name": "_CharColor",
+   "type": "Color",
+   "description": "Color"
+  },
+  {
+   "name": "_DissolveAxis",
+   "type": "Float",
+   "description": "Axis"
+  },
+  {
+   "name": "_DirectionStrength",
+   "type": "Range",
+   "description": "Strength"
+  },
+  {
+   "name": "_InvertDirection",
+   "type": "Float",
+   "description": "Invert"
+  },
+  {
+   "name": "_WorkflowMode",
+   "type": "Float",
+   "description": "_WorkflowMode"
+  },
+  {
+   "name": "_CastShadows",
+   "type": "Float",
+   "description": "_CastShadows"
+  },
+  {
+   "name": "_ReceiveShadows",
+   "type": "Float",
+   "description": "_ReceiveShadows"
+  },
+  {
+   "name": "_Surface",
+   "type": "Float",
+   "description": "_Surface"
+  },
+  {
+   "name": "_Blend",
+   "type": "Float",
+   "description": "_Blend"
+  },
+  {
+   "name": "_AlphaClip",
+   "type": "Float",
+   "description": "_AlphaClip"
+  },
+  {
+   "name": "_BlendModePreserveSpecular",
+   "type": "Float",
+   "description": "_BlendModePreserveSpecular"
+  },
+  {
+   "name": "_SrcBlend",
+   "type": "Float",
+   "description": "_SrcBlend"
+  },
+  {
+   "name": "_DstBlend",
+   "type": "Float",
+   "description": "_DstBlend"
+  },
+  {
+   "name": "_SrcBlendAlpha",
+   "type": "Float",
+   "description": "_SrcBlendAlpha"
+  },
+  {
+   "name": "_DstBlendAlpha",
+   "type": "Float",
+   "description": "_DstBlendAlpha"
+  },
+  {
+   "name": "_ZWrite",
+   "type": "Float",
+   "description": "_ZWrite"
+  },
+  {
+   "name": "_ZWriteControl",
+   "type": "Float",
+   "description": "_ZWriteControl"
+  },
+  {
+   "name": "_ZTest",
+   "type": "Float",
+   "description": "_ZTest"
+  },
+  {
+   "name": "_Cull",
+   "type": "Float",
+   "description": "_Cull"
+  },
+  {
+   "name": "_AlphaToMask",
+   "type": "Float",
+   "description": "_AlphaToMask"
+  },
+  {
+   "name": "_QueueOffset",
+   "type": "Float",
+   "description": "_QueueOffset"
+  },
+  {
+   "name": "_QueueControl",
+   "type": "Float",
+   "description": "_QueueControl"
+  }
+ ],
+ "Shader Graphs/SG_AStencilLIt5": [
+  {
+   "name": "_BaseMap",
+   "type": "Texture",
+   "description": "BaseMap"
+  },
+  {
+   "name": "_BumpMap",
+   "type": "Texture",
+   "description": "Normal"
+  },
+  {
+   "name": "_BumpScale",
+   "type": "Float",
+   "description": "BumpScale"
+  },
+  {
+   "name": "_Smoothness",
+   "type": "Float",
+   "description": "Smoothness"
+  },
+  {
+   "name": "_WorkflowMode",
+   "type": "Float",
+   "description": "_WorkflowMode"
+  },
+  {
+   "name": "_CastShadows",
+   "type": "Float",
+   "description": "_CastShadows"
+  },
+  {
+   "name": "_ReceiveShadows",
+   "type": "Float",
+   "description": "_ReceiveShadows"
+  },
+  {
+   "name": "_Surface",
+   "type": "Float",
+   "description": "_Surface"
+  },
+  {
+   "name": "_Blend",
+   "type": "Float",
+   "description": "_Blend"
+  },
+  {
+   "name": "_AlphaClip",
+   "type": "Float",
+   "description": "_AlphaClip"
+  },
+  {
+   "name": "_BlendModePreserveSpecular",
+   "type": "Float",
+   "description": "_BlendModePreserveSpecular"
+  },
+  {
+   "name": "_SrcBlend",
+   "type": "Float",
+   "description": "_SrcBlend"
+  },
+  {
+   "name": "_DstBlend",
+   "type": "Float",
+   "description": "_DstBlend"
+  },
+  {
+   "name": "_SrcBlendAlpha",
+   "type": "Float",
+   "description": "_SrcBlendAlpha"
+  },
+  {
+   "name": "_DstBlendAlpha",
+   "type": "Float",
+   "description": "_DstBlendAlpha"
+  },
+  {
+   "name": "_ZWrite",
+   "type": "Float",
+   "description": "_ZWrite"
+  },
+  {
+   "name": "_ZWriteControl",
+   "type": "Float",
+   "description": "_ZWriteControl"
+  },
+  {
+   "name": "_ZTest",
+   "type": "Float",
+   "description": "_ZTest"
+  },
+  {
+   "name": "_Cull",
+   "type": "Float",
+   "description": "_Cull"
+  },
+  {
+   "name": "_AlphaToMask",
+   "type": "Float",
+   "description": "_AlphaToMask"
+  },
+  {
+   "name": "_QueueOffset",
+   "type": "Float",
+   "description": "_QueueOffset"
+  },
+  {
+   "name": "_QueueControl",
+   "type": "Float",
+   "description": "_QueueControl"
+  },
+  {
+   "name": "_Stencil",
+   "type": "Float",
+   "description": "_Stencil"
+  },
+  {
+   "name": "_StencilComp",
+   "type": "Float",
+   "description": "_StencilComp"
+  },
+  {
+   "name": "_StencilOp",
+   "type": "Float",
+   "description": "_StencilOp"
+  },
+  {
+   "name": "_StencilFail",
+   "type": "Float",
+   "description": "_StencilFail"
+  },
+  {
+   "name": "_StencilZFail",
+   "type": "Float",
+   "description": "_StencilZFail"
+  },
+  {
+   "name": "_StencilReadMask",
+   "type": "Float",
+   "description": "_StencilReadMask"
+  },
+  {
+   "name": "_StencilWriteMask",
+   "type": "Float",
+   "description": "_StencilWriteMask"
+  }
+ ],
+ "Dissolve/SH_Dissolve_SimpleLit": [
+  {
+   "name": "_BaseMap",
+   "type": "Texture",
+   "description": "Base Map (RGB) Smoothness / Alpha (A)"
+  },
+  {
+   "name": "_BaseColor",
+   "type": "Color",
+   "description": "Base Color"
+  },
+  {
+   "name": "_Cutoff",
+   "type": "Range",
+   "description": "Alpha Clipping"
+  },
+  {
+   "name": "_Smoothness",
+   "type": "Range",
+   "description": "Smoothness"
+  },
+  {
+   "name": "_SpecColor",
+   "type": "Color",
+   "description": "Specular Color"
+  },
+  {
+   "name": "_SpecGlossMap",
+   "type": "Texture",
+   "description": "Specular Map"
+  },
+  {
+   "name": "_SmoothnessSource",
+   "type": "Float",
+   "description": "Smoothness Source"
+  },
+  {
+   "name": "_SpecularHighlights",
+   "type": "Float",
+   "description": "Specular Highlights"
+  },
+  {
+   "name": "_BumpScale",
+   "type": "Float",
+   "description": "Scale"
+  },
+  {
+   "name": "_BumpMap",
+   "type": "Texture",
+   "description": "Normal Map"
+  },
+  {
+   "name": "_EmissionColor",
+   "type": "Color",
+   "description": "Emission Color"
+  },
+  {
+   "name": "_EmissionMap",
+   "type": "Texture",
+   "description": "Emission Map"
+  },
+  {
+   "name": "_NoiseMap",
+   "type": "Texture",
+   "description": "Noise Map"
+  },
+  {
+   "name": "_NoiseScale",
+   "type": "Range",
+   "description": "Noise Scale"
+  },
+  {
+   "name": "_NoiseSharpness",
+   "type": "Range",
+   "description": "Noise Contrast"
+  },
+  {
+   "name": "_DissolveAmount",
+   "type": "Range",
+   "description": "Amount"
+  },
+  {
+   "name": "_EdgeWidth",
+   "type": "Range",
+   "description": "Width"
+  },
+  {
+   "name": "_EdgeSoftness",
+   "type": "Range",
+   "description": "Softness"
+  },
+  {
+   "name": "_EdgeIntensity",
+   "type": "Range",
+   "description": "Intensity"
+  },
+  {
+   "name": "_EdgeColor",
+   "type": "Color",
+   "description": "Color"
+  },
+  {
+   "name": "_CharWidth",
+   "type": "Range",
+   "description": "Width"
+  },
+  {
+   "name": "_CharColor",
+   "type": "Color",
+   "description": "Color"
+  },
+  {
+   "name": "_DissolveAxis",
+   "type": "Float",
+   "description": "Axis"
+  },
+  {
+   "name": "_DirectionStrength",
+   "type": "Range",
+   "description": "Strength"
+  },
+  {
+   "name": "_InvertDirection",
+   "type": "Float",
+   "description": "Invert"
+  },
+  {
+   "name": "_Surface",
+   "type": "Float",
+   "description": "__surface"
+  },
+  {
+   "name": "_Blend",
+   "type": "Float",
+   "description": "__blend"
+  },
+  {
+   "name": "_Cull",
+   "type": "Float",
+   "description": "__cull"
+  },
+  {
+   "name": "_AlphaClip",
+   "type": "Float",
+   "description": "__clip"
+  },
+  {
+   "name": "_SrcBlend",
+   "type": "Float",
+   "description": "__src"
+  },
+  {
+   "name": "_DstBlend",
+   "type": "Float",
+   "description": "__dst"
+  },
+  {
+   "name": "_SrcBlendAlpha",
+   "type": "Float",
+   "description": "__srcA"
+  },
+  {
+   "name": "_DstBlendAlpha",
+   "type": "Float",
+   "description": "__dstA"
+  },
+  {
+   "name": "_ZWrite",
+   "type": "Float",
+   "description": "__zw"
+  },
+  {
+   "name": "_BlendModePreserveSpecular",
+   "type": "Float",
+   "description": "_BlendModePreserveSpecular"
+  },
+  {
+   "name": "_AlphaToMask",
+   "type": "Float",
+   "description": "__alphaToMask"
+  },
+  {
+   "name": "_AddPrecomputedVelocity",
+   "type": "Float",
+   "description": "_AddPrecomputedVelocity"
+  },
+  {
+   "name": "_XRMotionVectorsPass",
+   "type": "Float",
+   "description": "_XRMotionVectorsPass"
+  },
+  {
+   "name": "_ReceiveShadows",
+   "type": "Float",
+   "description": "Receive Shadows"
+  },
+  {
+   "name": "_QueueOffset",
+   "type": "Float",
+   "description": "Queue offset"
+  }
+ ],
+ "Shader Graphs/UnlitTranspWithFog5": [
+  {
+   "name": "_BaseMap",
+   "type": "Texture",
+   "description": "BaseMap"
+  },
+  {
+   "name": "_BaseColor",
+   "type": "Color",
+   "description": "BaseColor"
+  },
+  {
+   "name": "_QueueOffset",
+   "type": "Float",
+   "description": "_QueueOffset"
+  },
+  {
+   "name": "_QueueControl",
+   "type": "Float",
+   "description": "_QueueControl"
+  }
+ ],
+ "MS/Ghost Unlit": [
+  {
+   "name": "_BaseMap",
+   "type": "Texture",
+   "description": "Base Map"
+  },
+  {
+   "name": "_BaseColor",
+   "type": "Color",
+   "description": "Base Color"
+  },
+  {
+   "name": "_Opacity_Intensity",
+   "type": "Range",
+   "description": "Opacity Intensity"
+  },
+  {
+   "name": "_BumpMap",
+   "type": "Texture",
+   "description": "Normal Map"
+  },
+  {
+   "name": "_BumpScale",
+   "type": "Float",
+   "description": "Normal Strength"
+  },
+  {
+   "name": "Vector1_c0fe64c24a1f42749d95863d7b3afd32",
+   "type": "Float",
+   "description": "Falloff"
+  },
+  {
+   "name": "Color_a293635786174851915c48f95460e9e7",
+   "type": "Color",
+   "description": "Inner Color"
+  },
+  {
+   "name": "Color_f3edd8bee3f9499c8ea7b8627e5d7164",
+   "type": "Color",
+   "description": "Outer Color"
+  },
+  {
+   "name": "GHOST_FALLOFF_TIME",
+   "type": "Float",
+   "description": "Enable Falloff Offset Over Time"
+  },
+  {
+   "name": "Vector1_41a87df37a22443aab5d022f9718407a",
+   "type": "Float",
+   "description": "Falloff Offset Frequency"
+  },
+  {
+   "name": "GHOST_NOISE",
+   "type": "Float",
+   "description": "Enable Noise Layer"
+  },
+  {
+   "name": "_Noise_Scale",
+   "type": "Float",
+   "description": "Noise Scale"
+  },
+  {
+   "name": "Vector1_8b4c9aff004b4f3bb8d7fde1a788f18f",
+   "type": "Float",
+   "description": "Noise Offset Speed"
+  },
+  {
+   "name": "_NOISE_MODE",
+   "type": "Float",
+   "description": "Noise Mode"
+  },
+  {
+   "name": "_CastShadows",
+   "type": "Float",
+   "description": "_CastShadows"
+  },
+  {
+   "name": "_Surface",
+   "type": "Float",
+   "description": "_Surface"
+  },
+  {
+   "name": "_Blend",
+   "type": "Float",
+   "description": "_Blend"
+  },
+  {
+   "name": "_AlphaClip",
+   "type": "Float",
+   "description": "_AlphaClip"
+  },
+  {
+   "name": "_SrcBlend",
+   "type": "Float",
+   "description": "_SrcBlend"
+  },
+  {
+   "name": "_DstBlend",
+   "type": "Float",
+   "description": "_DstBlend"
+  },
+  {
+   "name": "_SrcBlendAlpha",
+   "type": "Float",
+   "description": "_SrcBlendAlpha"
+  },
+  {
+   "name": "_DstBlendAlpha",
+   "type": "Float",
+   "description": "_DstBlendAlpha"
+  },
+  {
+   "name": "_ZWrite",
+   "type": "Float",
+   "description": "_ZWrite"
+  },
+  {
+   "name": "_ZWriteControl",
+   "type": "Float",
+   "description": "_ZWriteControl"
+  },
+  {
+   "name": "_ZTest",
+   "type": "Float",
+   "description": "_ZTest"
+  },
+  {
+   "name": "_Cull",
+   "type": "Float",
+   "description": "_Cull"
+  },
+  {
+   "name": "_AlphaToMask",
+   "type": "Float",
+   "description": "_AlphaToMask"
+  },
+  {
+   "name": "_QueueOffset",
+   "type": "Float",
+   "description": "_QueueOffset"
+  },
+  {
+   "name": "_QueueControl",
+   "type": "Float",
+   "description": "_QueueControl"
+  }
+ ],
+ "Shader Graphs/LitTranspWithFog": [
+  {
+   "name": "_BaseMap",
+   "type": "Texture",
+   "description": "BaseMap"
+  },
+  {
+   "name": "_BaseColor",
+   "type": "Color",
+   "description": "BaseColor"
+  },
+  {
+   "name": "_QueueOffset",
+   "type": "Float",
+   "description": "_QueueOffset"
+  },
+  {
+   "name": "_QueueControl",
+   "type": "Float",
+   "description": "_QueueControl"
+  }
+ ],
+ "Universal Render Pipeline/Lit": "builtin"
+}

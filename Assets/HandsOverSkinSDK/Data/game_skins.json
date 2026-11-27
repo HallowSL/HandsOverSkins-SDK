@@ -1,0 +1,602 @@
+[
+ {
+  "asset": "Ben - Baby - Character Skin Config",
+  "character": "Ben",
+  "skinName": "Baby",
+  "skinType": "CustomSkin1",
+  "order": 1,
+  "requiredLevel": 3,
+  "descriptionKey": "WARDROBE_BEN_DESC_SKIN1",
+  "descriptionEN": "After dark, Ben plays the part of a naughty toddler and waits for a strict mommy to put him in time-out. His favorite part of the game is letting her make the rules.",
+  "bodyParts": {
+   "Hat": [
+    "Ben_skin_1_baby_head"
+   ],
+   "Outfit": [
+    "Ben_skin_1_baby"
+   ],
+   "Hair": [
+    "Ben_skin_1_baby_head"
+   ]
+  },
+  "note": null
+ },
+ {
+  "asset": "Ben - Cowboy - Character Skin Config",
+  "character": "Ben",
+  "skinName": "Cowboy",
+  "skinType": "CustomSkin2",
+  "order": 2,
+  "requiredLevel": 6,
+  "descriptionKey": "WARDROBE_BEN_DESC_SKIN2",
+  "descriptionEN": "Ben’s favorite movie is Brokeback Mountain. He only ever watches it in full cowboy gear, from his hat to his boots.",
+  "bodyParts": {
+   "Hat": [
+    "Ben_skin_2_Cowboy_head"
+   ],
+   "Outfit": [
+    "Ben_skin_2_Cowboy"
+   ]
+  },
+  "note": null
+ },
+ {
+  "asset": "Ben - Default - Character Skin Config",
+  "character": "Ben",
+  "skinName": "Default",
+  "skinType": "Default",
+  "order": 0,
+  "requiredLevel": 1,
+  "descriptionKey": "WARDROBE_BEN_DESC",
+  "descriptionEN": "Ben was the quiet accountant nobody noticed until millions of dollars started disappearing. Nervous and desperate for approval, he runs to hide behind his mom at the first sign of trouble.",
+  "bodyParts": {
+   "Hair": [
+    "Ben_hair"
+   ],
+   "Head": [
+    "Ben_head"
+   ],
+   "Outfit": [
+    "Ben_outfit"
+   ],
+   "HandL": [
+    "Ben_hand_L"
+   ],
+   "HandR": [
+    "Ben_hand_R"
+   ]
+  },
+  "note": null
+ },
+ {
+  "asset": "Ben - Soldier - Character Skin Config",
+  "character": "Ben",
+  "skinName": "Soldier",
+  "skinType": "CustomSkin3",
+  "order": 3,
+  "requiredLevel": 8,
+  "descriptionKey": "WARDROBE_BEN_DESC_SKIN3",
+  "descriptionEN": "Ben’s family sent him to the army hoping it would make a real man out of him. The guys in his unit took a special interest in him and nicknamed him Long Barrel Ben.",
+  "bodyParts": {
+   "Hair": [
+    "Ben_skin_3_hat"
+   ],
+   "Outfit": [
+    "Ben_skin_3_soldier"
+   ]
+  },
+  "note": null
+ },
+ {
+  "asset": "Garp - Amish - Character Skin Config",
+  "character": "Garp",
+  "skinName": "Amish",
+  "skinType": "CustomSkin1",
+  "order": 1,
+  "requiredLevel": 3,
+  "descriptionKey": "WARDROBE_GARP_DESC_SKIN1",
+  "descriptionEN": "Garp used to be Amish, and some habits stuck with him for life. Give him a pitchfork and a pile of manure, and he’ll get to work faster than he can unlock a smartphone.",
+  "bodyParts": {
+   "Hat": [
+    "Garp_skin_1_Amish_hat"
+   ],
+   "Outfit": [
+    "Garp_skin_1_Amish"
+   ]
+  },
+  "note": null
+ },
+ {
+  "asset": "Garp - Default - Character Skin Config",
+  "character": "Garp",
+  "skinName": "Default",
+  "skinType": "Default",
+  "order": 0,
+  "requiredLevel": 1,
+  "descriptionKey": "WARDROBE_GARP_DESC",
+  "descriptionEN": "Garp built a criminal empire with patience, connections, and very few words. These days he looks like a harmless old man, but a few old habits followed him into retirement.",
+  "bodyParts": {
+   "Head": [
+    "Garp_head"
+   ],
+   "Outfit": [
+    "Garp_outfit"
+   ],
+   "HandL": [
+    "Garp_hand_L"
+   ],
+   "HandR": [
+    "Garp_hand_R"
+   ]
+  },
+  "note": null
+ },
+ {
+  "asset": "Garp - Elvis - Character Skin Config",
+  "character": "Garp",
+  "skinName": "Elvis",
+  "skinType": "CustomSkin2",
+  "order": 2,
+  "requiredLevel": 5,
+  "descriptionKey": "WARDROBE_GARP_DESC_SKIN2",
+  "descriptionEN": "Garp used to tear up the dance floor, and he still slips into his Elvis suit at night to dance when nobody’s watching. The lucky ladies his age who catch him dressed as the King are smitten.",
+  "bodyParts": {
+   "Outfit": [
+    "Garp_skin_2_Elvis"
+   ]
+  },
+  "note": null
+ },
+ {
+  "asset": "Garp - Santa - Character Skin Config",
+  "character": "Garp",
+  "skinName": "Santa",
+  "skinType": "CustomSkin3",
+  "order": 2,
+  "requiredLevel": 7,
+  "descriptionKey": "WARDROBE_GARP_DESC_SKIN3",
+  "descriptionEN": "On Christmas Eve, Garp dresses up as Santa and hands out presents to his grandkids. He used to wear the same suit to pay a visit to anyone who stepped out of line, earning him the nickname Krampus.",
+  "bodyParts": {
+   "Outfit": [
+    "Garp_skin_3_santa"
+   ],
+   "Hat": [
+    "Garp_skin_3_santa_hat"
+   ]
+  },
+  "note": null
+ },
+ {
+  "asset": "Gloria - Default - Character Skin Config",
+  "character": "Gloria",
+  "skinName": "Default",
+  "skinType": "Default",
+  "order": 0,
+  "requiredLevel": 1,
+  "descriptionKey": "WARDROBE_GLORIA_DESC",
+  "descriptionEN": "Gloria once worked as a midwife and built a whole new life around a terrible secret. Tough, sarcastic, and nearly impossible to intimidate, she treats danger like a minor inconvenience.",
+  "bodyParts": {
+   "Hair": [
+    "Gloria_Hair"
+   ],
+   "Head": [
+    "Gloria_head"
+   ],
+   "Outfit": [
+    "Gloria_outfit"
+   ],
+   "HandL": [
+    "Gloria_arm_L"
+   ],
+   "HandR": [
+    "Gloria_arm_R"
+   ]
+  },
+  "note": null
+ },
+ {
+  "asset": "Gloria - Police - Character Skin Config",
+  "character": "Gloria",
+  "skinName": "Police",
+  "skinType": "CustomSkin1",
+  "order": 1,
+  "requiredLevel": 2,
+  "descriptionKey": "WARDROBE_GLORIA_DESC_SKIN1",
+  "descriptionEN": "Gloria still runs her blackmail racket, only now she does it in a police uniform. A flash of her fake badge and a hint at what she knows are usually enough to make people reach for their wallets.",
+  "bodyParts": {
+   "Outfit": [
+    "Gloria_skin_2_police"
+   ],
+   "Hat": [
+    "Gloria_skin_2_police_hat"
+   ],
+   "Hair": [
+    "Gloria_skin_2_police_hat"
+   ]
+  },
+  "note": null
+ },
+ {
+  "asset": "Gloria - Prisoner - Character Skin Config",
+  "character": "Gloria",
+  "skinName": "Prisoner",
+  "skinType": "CustomSkin3",
+  "order": 3,
+  "requiredLevel": 8,
+  "descriptionKey": "WARDROBE_GLORIA_DESC_SKIN3",
+  "descriptionEN": "One of Gloria’s scams finally landed her behind bars. Her darkest secret is still hers to keep.",
+  "bodyParts": {
+   "Outfit": [
+    "Gloria_skin_3_prisoner"
+   ]
+  },
+  "note": null
+ },
+ {
+  "asset": "Gloria - Schoolgirl - Character Skin Config",
+  "character": "Gloria",
+  "skinName": "Schoolgirl",
+  "skinType": "CustomSkin2",
+  "order": 2,
+  "requiredLevel": 4,
+  "descriptionKey": "WARDROBE_GLORIA_DESC_SKIN2",
+  "descriptionEN": "Gloria backs her daughter in everything, even dressing up in a Japanese school uniform to go to anime conventions with her. There, she’s eighteen again and knows exactly how to turn heads.",
+  "bodyParts": {
+   "Outfit": [
+    "Gloria_skin_1_schoolgirl"
+   ]
+  },
+  "note": null
+ },
+ {
+  "asset": "Lisa - Cat - Character Skin Config",
+  "character": "Lisa",
+  "skinName": "Cat",
+  "skinType": "CustomSkin1",
+  "order": 1,
+  "requiredLevel": 3,
+  "descriptionKey": "WARDROBE_LISA_DESC_SKIN1",
+  "descriptionEN": "Lisa’s tried on all kinds of outfits, and of course a latex Catwoman suit made the cut. Turned on yet?",
+  "bodyParts": {
+   "Hat": [
+    "Lisa_skin_2_cat_head"
+   ],
+   "Outfit": [
+    "Lisa_skin_2_cat"
+   ],
+   "GloveL": [
+    "Lisa_skin_2_cat_hand_L"
+   ],
+   "GloveR": [
+    "Lisa_skin_2_cat_hand_R"
+   ]
+  },
+  "note": null
+ },
+ {
+  "asset": "Lisa - Cow - Character Skin Config",
+  "character": "Lisa",
+  "skinName": "Cow",
+  "skinType": "CustomSkin2",
+  "order": 2,
+  "requiredLevel": 6,
+  "descriptionKey": "WARDROBE_LISA_DESC_SKIN2",
+  "descriptionEN": "One of the devs insisted Lisa had to wear a cow costume. As you can see, he got his way.",
+  "bodyParts": {
+   "Hat": [
+    "Lisa_skin_1_cow_head"
+   ],
+   "Outfit": [
+    "Lisa_skin_1_cow"
+   ]
+  },
+  "note": null
+ },
+ {
+  "asset": "Lisa - Default - Character Skin Config",
+  "character": "Lisa",
+  "skinName": "Default",
+  "skinType": "Default",
+  "order": 0,
+  "requiredLevel": 1,
+  "descriptionKey": "WARDROBE_LISA_DESC",
+  "descriptionEN": "Lisa, known as Mantis, seduced wealthy men before killing them and taking everything worth stealing. She’s charming and seductive when she’s in control, but turns vicious the moment things stop going her way.",
+  "bodyParts": {
+   "Head": [
+    "Lisa_head"
+   ],
+   "Outfit": [
+    "Lisa_outfit"
+   ],
+   "HandL": [
+    "Lisa_hand_L"
+   ],
+   "HandR": [
+    "Lisa_hand_R"
+   ]
+  },
+  "note": null
+ },
+ {
+  "asset": "Lisa - Velma - Character Skin Config",
+  "character": "Lisa",
+  "skinName": "Velma",
+  "skinType": "CustomSkin3",
+  "order": 3,
+  "requiredLevel": 9,
+  "descriptionKey": "WARDROBE_LISA_DESC_SKIN3",
+  "descriptionEN": "Our favorite looks for our favorite character. Every one of her skins was made one-handed.",
+  "bodyParts": {
+   "Outfit": [
+    "Lisa_skin_3_Velma"
+   ]
+  },
+  "note": null
+ },
+ {
+  "asset": "Livia - Default - Character Skin Config",
+  "character": "Livia",
+  "skinName": "Default",
+  "skinType": "Default",
+  "order": 0,
+  "requiredLevel": 1,
+  "descriptionKey": "WARDROBE_LIVIA_DESC",
+  "descriptionEN": "Livia spent years leading museum tours while secretly swapping priceless paintings for flawless copies she made herself. Calm, clever, and manipulative, she can turn almost any conversation to her advantage.",
+  "bodyParts": {
+   "Hair": [
+    "Livia_hair"
+   ],
+   "Head": [
+    "Livia_head"
+   ],
+   "Outfit": [
+    "Livia_outfit"
+   ],
+   "HandL": [
+    "Livia_hand_L"
+   ],
+   "HandR": [
+    "Livia_hand_R"
+   ]
+  },
+  "note": null
+ },
+ {
+  "asset": "Livia - Mime - Character Skin Config",
+  "character": "Livia",
+  "skinName": "Mime",
+  "skinType": "CustomSkin1",
+  "order": 1,
+  "requiredLevel": 2,
+  "descriptionKey": "WARDROBE_LIVIA_DESC_SKIN1",
+  "descriptionEN": "In Paris, Livia tried her hand at every art form she could find. Mime suited her perfectly because she could show any emotion she wanted while keeping her real feelings to herself.",
+  "bodyParts": {
+   "Outfit": [
+    "Livia_skin_2_mime"
+   ],
+   "GloveL": [
+    "Livia_skin_2_mime_glove_L"
+   ],
+   "GloveR": [
+    "Livia_skin_2_mime_glove_R"
+   ],
+   "Hair": [
+    "Livia_skin_2_mime_hat"
+   ]
+  },
+  "note": null
+ },
+ {
+  "asset": "Livia - Police - Character Skin Config",
+  "character": "Livia",
+  "skinName": "Police",
+  "skinType": "CustomSkin2",
+  "order": 2,
+  "requiredLevel": 4,
+  "descriptionKey": "WARDROBE_LIVIA_DESC_SKIN2",
+  "descriptionEN": "Livia loves paintings and rare artifacts, so it’s hardly surprising she has an antique military uniform lying around at home. And if it happens to fit, why not try it on?",
+  "bodyParts": {
+   "Outfit": [
+    "Livia_skin_3_police"
+   ],
+   "Hair": [
+    "Livia_skin_3_police_hat"
+   ]
+  },
+  "note": null
+ },
+ {
+  "asset": "Livia - Stewardess - Character Skin Config",
+  "character": "Livia",
+  "skinName": "Stewardess",
+  "skinType": "CustomSkin3",
+  "order": 3,
+  "requiredLevel": 6,
+  "descriptionKey": "WARDROBE_LIVIA_DESC_SKIN3",
+  "descriptionEN": "Back when Livia worked as a flight attendant, she used her international routes to smuggle goods across borders. She greeted passengers and walked through customs with the same flawless smile.",
+  "bodyParts": {
+   "Outfit": [
+    "Livia_skin_1_stewardess"
+   ],
+   "Hair": [
+    "Livia_skin_1_head"
+   ]
+  },
+  "note": null
+ },
+ {
+  "asset": "Lucas - Default - Character Skin Config",
+  "character": "Lucas",
+  "skinName": "Default",
+  "skinType": "Default",
+  "order": 0,
+  "requiredLevel": 1,
+  "descriptionKey": "WARDROBE_LUCAS_DESC",
+  "descriptionEN": "Lucas was a roadside mechanic who made sure some travelers never reached their destination. Behind his laid-back Southern charm is a ruthless biker who likes to call the shots.",
+  "bodyParts": {
+   "Hair": [
+    "Lukas_head_hair"
+   ],
+   "Head": [
+    "Lukas_head"
+   ],
+   "Outfit": [
+    "Lukas_outfit"
+   ],
+   "HandL": [
+    "Lukas_hand_L"
+   ],
+   "HandR": [
+    "Lukas_hand_R"
+   ]
+  },
+  "note": null
+ },
+ {
+  "asset": "Lucas - Emo - Character Skin Config",
+  "character": "Lucas",
+  "skinName": "Emo",
+  "skinType": "CustomSkin1",
+  "order": 1,
+  "requiredLevel": 2,
+  "descriptionKey": "WARDROBE_LUCAS_DESC_SKIN1",
+  "descriptionEN": "In 2007, Lucas was emo and dead inside. He’d walk in the rain with heavy music blasting through his headphones, like he was starring in his own music video.",
+  "bodyParts": {
+   "Hair": [
+    "Lukas_skin_1_emo_head"
+   ],
+   "Outfit": [
+    "Lukas_skin_1_emo"
+   ]
+  },
+  "note": null
+ },
+ {
+  "asset": "Lucas - Halloween - Character Skin Config",
+  "character": "Lucas",
+  "skinName": "Halloween",
+  "skinType": "CustomSkin2",
+  "order": 2,
+  "requiredLevel": 5,
+  "descriptionKey": "WARDROBE_LUCAS_DESC_SKIN2",
+  "descriptionEN": "Even on Halloween, Lucas wanted to look sharp, so he put on a suit. The ketchup stains were his signature touch.",
+  "bodyParts": {
+   "Outfit": [
+    "Lucas_skin_2_halloween"
+   ]
+  },
+  "note": null
+ },
+ {
+  "asset": "Lucas - Teacher - Character Skin Config",
+  "character": "Lucas",
+  "skinName": "Teacher",
+  "skinType": "CustomSkin3",
+  "order": 3,
+  "requiredLevel": 7,
+  "descriptionKey": "WARDROBE_LUCAS_DESC_SKIN3",
+  "descriptionEN": "Lucas coached a baseball team in Texas and always had a smile for the players’ moms after a game. Out on the highway, he found another use for the same bat.",
+  "bodyParts": {
+   "Outfit": [
+    "Lucas_skin_3_teacher"
+   ]
+  },
+  "note": null
+ },
+ {
+  "asset": "Ben - Underwear - Character Skin Config",
+  "character": "None",
+  "skinName": "Underwear",
+  "skinType": "CustomSkin4",
+  "order": 4,
+  "requiredLevel": 2,
+  "descriptionKey": "WARDROBE_BEN_DESC_SKIN2",
+  "descriptionEN": "Ben’s favorite movie is Brokeback Mountain. He only ever watches it in full cowboy gear, from his hat to his boots.",
+  "bodyParts": {
+   "Outfit": [
+    "Ben_skin_underwear"
+   ]
+  },
+  "note": "Disabled in the shipped game (characterType = None)"
+ },
+ {
+  "asset": "Garp - Underwear - Character Skin Config",
+  "character": "None",
+  "skinName": "Underwear",
+  "skinType": "CustomSkin4",
+  "order": 4,
+  "requiredLevel": 3,
+  "descriptionKey": "WARDROBE_GARP_DESC_SKIN3",
+  "descriptionEN": "On Christmas Eve, Garp dresses up as Santa and hands out presents to his grandkids. He used to wear the same suit to pay a visit to anyone who stepped out of line, earning him the nickname Krampus.",
+  "bodyParts": {
+   "Outfit": [
+    "Garp_skin_underwear"
+   ]
+  },
+  "note": "Disabled in the shipped game (characterType = None)"
+ },
+ {
+  "asset": "Gloria - Underwear - Character Skin Config",
+  "character": "None",
+  "skinName": "Underwear",
+  "skinType": "CustomSkin4",
+  "order": 4,
+  "requiredLevel": 2,
+  "descriptionKey": "WARDROBE_GLORIA_DESC_SKIN2",
+  "descriptionEN": "Gloria backs her daughter in everything, even dressing up in a Japanese school uniform to go to anime conventions with her. There, she’s eighteen again and knows exactly how to turn heads.",
+  "bodyParts": {
+   "Outfit": [
+    "Gloria_skin_underwear"
+   ]
+  },
+  "note": "Disabled in the shipped game (characterType = None)"
+ },
+ {
+  "asset": "Lisa - Underwear - Character Skin Config",
+  "character": "None",
+  "skinName": "Underwear",
+  "skinType": "CustomSkin4",
+  "order": 4,
+  "requiredLevel": 2,
+  "descriptionKey": null,
+  "descriptionEN": null,
+  "bodyParts": {
+   "Outfit": [
+    "Lisa_underwear"
+   ]
+  },
+  "note": "Disabled in the shipped game (characterType = None)"
+ },
+ {
+  "asset": "Livia - Underwear - Character Skin Config",
+  "character": "None",
+  "skinName": "Underwear",
+  "skinType": "CustomSkin4",
+  "order": 4,
+  "requiredLevel": 100,
+  "descriptionKey": "WARDROBE_LIVIA_DESC_SKIN3",
+  "descriptionEN": "Back when Livia worked as a flight attendant, she used her international routes to smuggle goods across borders. She greeted passengers and walked through customs with the same flawless smile.",
+  "bodyParts": {
+   "Outfit": [
+    "Livia_skin_underwear"
+   ]
+  },
+  "note": "Disabled in the shipped game (characterType = None)"
+ },
+ {
+  "asset": "Lucas - Underwear - Character Skin Config",
+  "character": "None",
+  "skinName": "Underwear",
+  "skinType": "CustomSkin4",
+  "order": 4,
+  "requiredLevel": 1,
+  "descriptionKey": "WARDROBE_LUCAS_DESC_SKIN1",
+  "descriptionEN": "In 2007, Lucas was emo and dead inside. He’d walk in the rain with heavy music blasting through his headphones, like he was starring in his own music video.",
+  "bodyParts": {
+   "Outfit": [
+    "Lukas_underwear"
+   ]
+  },
+  "note": "Disabled in the shipped game (characterType = None)"
+ }
+]
