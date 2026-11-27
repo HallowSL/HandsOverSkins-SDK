@@ -1,7 +1,7 @@
 # HandsOverSkins SDK
 
 Unity SDK for making custom character skins for **HANDS OVER** (loaded in game by the
-[HandsOverSkins plugin](../HandsOverSkins-Plugin)).
+[HandsOverSkins plugin](https://github.com/HallowSL/HandsOverSkins-Plugin)).
 
 - Skin Creator window: definition, body-part mapping, validation, portrait rendering, one-click build and install.
 - Humanoid retargeting of any Unity-Humanoid model onto the game's six characters, or **Follow Rig** skins that keep their
