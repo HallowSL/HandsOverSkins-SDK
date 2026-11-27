@@ -176,14 +176,14 @@ namespace HandsOverSkinSDK.Editor
                 {
                     Undo.RecordObject(def, "Move held item");
                     // invert HOHeldItemPreview.Compose (and, on the model's hand, SkinHand.ToWorld)
-                    Vector3 local; Quaternion localRot;
-                    if (prev.TryGetSkinHand(o, rest, out var hand)) hand.FromWorld(pos, rot, out local, out localRot);
+                    Vector3 local; Quaternion localRot; Vector3 basePos = rest.p;
+                    if (prev.TryGetSkinHand(o, rest, out var hand)) { hand.FromWorld(pos, rot, out local, out localRot); basePos = Vector3.zero; }
                     else
                     {
                         local = parent != null ? parent.InverseTransformPoint(pos) : pos;
                         localRot = Quaternion.Inverse(parentRot) * rot;
                     }
-                    o.position = Quaternion.Inverse(rest.r) * (local - rest.p);
+                    o.position = Quaternion.Inverse(rest.r) * (local - basePos);
                     o.rotation = (Quaternion.Inverse(rest.r) * localRot).eulerAngles;
                     EditorUtility.SetDirty(def);
                     prev.Apply();

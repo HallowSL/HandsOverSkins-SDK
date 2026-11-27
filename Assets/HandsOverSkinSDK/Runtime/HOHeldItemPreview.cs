@@ -56,12 +56,15 @@ namespace HandsOverSkinSDK
             {
                 if (o == null || !TryGetRest(o.target, out var rest)) continue;
                 Compose(rest, o, out var p, out var r, out var s);
-                rest.t.localPosition = p; rest.t.localRotation = r; rest.t.localScale = s;
+                rest.t.localScale = s;
                 if (TryGetSkinHand(o, rest, out var hand))
                 {
-                    hand.ToWorld(p, r, out var wp, out var wr);
+                    // the holders' bind pose is far from the hand (the game animates them into it), so on the model's
+                    // hand the base is the hand bone itself with the bind rotation; same as the plugin's fallback
+                    hand.ToWorld(rest.r * o.position, rest.r * Quaternion.Euler(o.rotation), out var wp, out var wr);
                     rest.t.SetPositionAndRotation(wp, wr);
                 }
+                else { rest.t.localPosition = p; rest.t.localRotation = r; }
             }
         }
 
