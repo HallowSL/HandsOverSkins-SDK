@@ -23,18 +23,7 @@ Unity SDK for making custom character skins for **HANDS OVER** (loaded in game b
   made with Unity 6000.3.12f1, after adding the Newtonsoft Json package.
 - **Or** open this repository's root folder as a Unity project.
 
-Then follow the wiki: **Your First Skin**.
-
-## Wiki
-
-The `wiki/` folder holds the wiki pages. To publish them as the GitHub wiki: enable the wiki on the repository, create
-any first page in the browser, then
-
-```
-git clone https://github.com/<you>/<repo>.wiki.git
-copy wiki\*.md <repo>.wiki\
-cd <repo>.wiki && git add . && git commit -m "Wiki" && git push
-```
+Then follow the [wiki](https://github.com/HallowSL/HandsOverSkins-SDK/wiki): **[Your First Skin](https://github.com/HallowSL/HandsOverSkins-SDK/wiki/Your-First-Skin)**.
 
 ## Generated folders
 
