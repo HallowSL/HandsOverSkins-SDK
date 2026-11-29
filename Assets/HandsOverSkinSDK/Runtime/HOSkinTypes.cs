@@ -97,6 +97,10 @@ namespace HandsOverSkinSDK
         public Material deadOverride;
         public bool autoGhost = true;
         public bool autoDead = true;
+        [Tooltip("URP/Lit materials with a Metallic/Smoothness map: also send the map's average smoothness and metallic, used in game " +
+                 "instead of the map. The game's build of URP/Lit lacks the metallic-map variant, so the map is ignored there and " +
+                 "Smoothness (often 1) is used as is: the model comes out mirror-glossy.")]
+        public bool flattenGlossMap = true;
 
         public string ResolveShaderName()
         {

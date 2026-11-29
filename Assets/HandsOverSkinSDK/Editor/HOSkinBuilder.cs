@@ -190,6 +190,8 @@ namespace HandsOverSkinSDK.Editor
                 if (!string.IsNullOrEmpty(shader)) o["shader"] = shader;
                 if (m.ghostOverride != null) o["ghost"] = AssetDatabase.GetAssetPath(m.ghostOverride).ToLowerInvariant();
                 if (m.deadOverride != null) o["dead"] = AssetDatabase.GetAssetPath(m.deadOverride).ToLowerInvariant();
+                if (m.flattenGlossMap && GlossAverages(m.material, out float smooth, out float metal))
+                    o["gloss"] = new JObject { ["smoothness"] = Math.Round(smooth, 3), ["metallic"] = Math.Round(metal, 3) };
                 materials.Add(o);
             }
 
@@ -197,7 +199,13 @@ namespace HandsOverSkinSDK.Editor
             foreach (var v in (s.materialVariants ?? new List<HOMaterialVariant>()).Where(v => v != null))
             {
                 var swaps = new JArray(v.swaps.Where(sw => sw != null && sw.from != null && sw.to != null)
-                    .Select(sw => (object)new JObject { ["from"] = sw.from.name, ["to"] = AssetDatabase.GetAssetPath(sw.to).ToLowerInvariant() }).ToArray());
+                    .Select(sw =>
+                    {
+                        var e = new JObject { ["from"] = sw.from.name, ["to"] = AssetDatabase.GetAssetPath(sw.to).ToLowerInvariant() };
+                        if (GlossAverages(sw.to, out float vs, out float vm))
+                            e["gloss"] = new JObject { ["smoothness"] = Math.Round(vs, 3), ["metallic"] = Math.Round(vm, 3) };
+                        return (object)e;
+                    }).ToArray());
                 if (swaps.Count > 0) variants.Add(new JObject { ["name"] = string.IsNullOrWhiteSpace(v.name) ? $"Variant {variants.Count + 1}" : v.name, ["swaps"] = swaps });
             }
 
@@ -400,6 +408,45 @@ namespace HandsOverSkinSDK.Editor
             }
             string Label(Dictionary<string, HOSkinDefinition> n, string id) =>
                 n.TryGetValue(id, out var d) ? $"{d.displayName} ({d.character})" : id;
+        }
+
+        /// <summary>
+        /// Average smoothness / metallic a URP/Lit material gets from its Metallic map (smoothness from the map's alpha or the
+        /// base map's alpha, times Smoothness; metallic from the map's red channel). False if the material doesn't use a map.
+        /// </summary>
+        internal static bool GlossAverages(Material mat, out float smoothness, out float metallic)
+        {
+            smoothness = metallic = 0f;
+            if (mat == null || !mat.HasProperty("_MetallicGlossMap") || !mat.HasProperty("_Smoothness")) return false;
+            var map = mat.GetTexture("_MetallicGlossMap");
+            if (map == null || !mat.IsKeywordEnabled("_METALLICSPECGLOSSMAP")) return false;
+            bool fromAlbedo = mat.HasProperty("_SmoothnessTextureChannel") && mat.GetFloat("_SmoothnessTextureChannel") > 0.5f;
+            var smoothSrc = fromAlbedo ? mat.GetTexture("_BaseMap") : map;
+            var m = Average(map);
+            var sm = smoothSrc == map ? m : Average(smoothSrc);
+            smoothness = Mathf.Clamp01((smoothSrc != null ? sm.a : 1f) * mat.GetFloat("_Smoothness"));
+            metallic = Mathf.Clamp01(m.r);
+            return true;
+        }
+
+        private static Color Average(Texture tex)
+        {
+            if (tex == null) return Color.white;
+            var rt = RenderTexture.GetTemporary(64, 64, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.Linear);
+            var prev = RenderTexture.active;
+            try
+            {
+                Graphics.Blit(tex, rt);
+                RenderTexture.active = rt;
+                var t = new Texture2D(64, 64, TextureFormat.RGBA32, false, true);
+                t.ReadPixels(new Rect(0, 0, 64, 64), 0, 0);
+                var px = t.GetPixels();
+                UnityEngine.Object.DestroyImmediate(t);
+                Color sum = Color.clear;
+                foreach (var c in px) sum += c;
+                return sum / px.Length;
+            }
+            finally { RenderTexture.active = prev; RenderTexture.ReleaseTemporary(rt); }
         }
 
         private static byte[] MakeIcon(Texture2D src)
