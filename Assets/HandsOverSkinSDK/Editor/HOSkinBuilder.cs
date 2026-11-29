@@ -133,14 +133,14 @@ namespace HandsOverSkinSDK.Editor
                 {
                     EditorUtility.DisplayProgressBar("HANDS OVER Skin SDK", "Installing into the game…", 0.8f);
                     if (!HOSDKSettings.BepInExInstalled)
-                        result.Issues.Add(new HOIssue(HOSeverity.Warning, $"BepInEx not found in '{HOSDKSettings.GamePath}'. Skipped install."));
+                        result.Issues.Add(new HOIssue(HOSeverity.Warning, $"BepInEx not found at '{HOSDKSettings.BepInExPath}'. Set the BepInEx folder in Skin Creator ▸ Settings (mod manager profile?). Skipped install."));
                     else
                     {
                         Directory.CreateDirectory(HOSDKSettings.InstallPath);
                         result.InstalledPath = Path.Combine(HOSDKSettings.InstallPath, bundleName + ".hoskin");
                         File.Copy(built, result.InstalledPath, true);
                         if (!HOSDKSettings.PluginInstalled)
-                            result.Issues.Add(new HOIssue(HOSeverity.Warning, "HandsOverSkins.dll is not in BepInEx/plugins. The skin won't load without it."));
+                            result.Issues.Add(new HOIssue(HOSeverity.Warning, "HandsOverSkins.dll wasn't found (BepInEx/plugins or the HandsOverSkins Folder setting). The skin won't load without it."));
                     }
                 }
 

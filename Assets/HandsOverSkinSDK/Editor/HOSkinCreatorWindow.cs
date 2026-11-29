@@ -72,8 +72,12 @@ namespace HandsOverSkinSDK.Editor
                 BuildPipeline.IsBuildTargetSupported(BuildTargetGroup.Standalone, BuildTarget.StandaloneWindows64),
                 "Windows 64-bit build support", "Install 'Windows Build Support' for this editor in Unity Hub.", null, null);
             Row(HOSDKSettings.GamePathValid, "Game folder found", "Set the game folder in Settings below.", null, null);
-            Row(HOSDKSettings.BepInExInstalled, "BepInEx installed", "Install BepInEx 6 (IL2CPP x64) into the game folder.", null, null);
-            Row(HOSDKSettings.PluginInstalled, "HandsOverSkins plugin installed", "Copy HandsOverSkins.dll into BepInEx/plugins.", null, null);
+            Row(HOSDKSettings.BepInExInstalled,
+                HOSDKSettings.UsesExternalBepInEx ? "BepInEx found (mod manager / custom folder)" : "BepInEx installed",
+                "Install BepInEx 6 (IL2CPP x64) into the game folder, or set the BepInEx folder in Settings (mod manager profile).",
+                "Find", PickProfile);
+            Row(HOSDKSettings.PluginInstalled, "HandsOverSkins plugin installed",
+                "HandsOverSkins.dll wasn't found under BepInEx/plugins. Install it, or set its folder in Settings.", null, null);
         }
 
         private static void Row(bool ok, string label, string fix, string button, System.Action action)
@@ -260,6 +264,35 @@ namespace HandsOverSkinSDK.Editor
             }
             using (new EditorGUILayout.HorizontalScope())
             {
+                string bep = EditorGUILayout.TextField(new GUIContent("BepInEx Folder",
+                    "Leave empty when BepInEx is in the game folder. Mod managers (r2modman, Thunderstore Mod Manager, Gale) keep a " +
+                    "BepInEx folder per profile: pick it here, or use the profile button."), HOSDKSettings.BepInExOverride);
+                if (bep != HOSDKSettings.BepInExOverride) HOSDKSettings.BepInExOverride = bep;
+                if (GUILayout.Button("…", GUILayout.Width(24)))
+                {
+                    var p = EditorUtility.OpenFolderPanel("BepInEx folder (or the mod manager profile folder that contains it)",
+                        string.IsNullOrEmpty(HOSDKSettings.BepInExOverride) ? HOSDKSettings.GamePath : HOSDKSettings.BepInExOverride, "");
+                    if (!string.IsNullOrEmpty(p)) HOSDKSettings.BepInExOverride = p;
+                }
+                if (GUILayout.Button(new GUIContent("Profiles…", "Pick a mod manager profile found on this PC."), GUILayout.Width(70))) PickProfile();
+            }
+            EditorGUILayout.LabelField(" ", $"Using: {HOSDKSettings.BepInExPath}", EditorStyles.miniLabel);
+            using (new EditorGUILayout.HorizontalScope())
+            {
+                string plug = EditorGUILayout.TextField(new GUIContent("HandsOverSkins Folder",
+                    "Optional: the folder with HandsOverSkins.dll, if it isn't under the BepInEx folder's plugins (only used to check it's installed)."),
+                    HOSDKSettings.PluginOverride);
+                if (plug != HOSDKSettings.PluginOverride) HOSDKSettings.PluginOverride = plug;
+                if (GUILayout.Button("…", GUILayout.Width(24)))
+                {
+                    var p = EditorUtility.OpenFolderPanel("Folder containing HandsOverSkins.dll", HOSDKSettings.BepInExPath, "");
+                    if (!string.IsNullOrEmpty(p)) HOSDKSettings.PluginOverride = p;
+                }
+            }
+            if (HOSDKSettings.PluginDllPath is string dll) EditorGUILayout.LabelField(" ", $"Plugin: {dll}", EditorStyles.miniLabel);
+            EditorGUILayout.LabelField(" ", $"Skins install to: {HOSDKSettings.InstallPath}", EditorStyles.miniLabel);
+            using (new EditorGUILayout.HorizontalScope())
+            {
                 HOSDKSettings.OutputFolder = EditorGUILayout.TextField("Output Folder", HOSDKSettings.OutputFolder);
                 if (GUILayout.Button("…", GUILayout.Width(24)))
                 {
@@ -335,7 +368,33 @@ namespace HandsOverSkinSDK.Editor
         {
             string exe = Path.Combine(HOSDKSettings.GamePath, "Hands Over.exe");
             if (!File.Exists(exe)) { EditorUtility.DisplayDialog("HANDS OVER", "Game executable not found. Check the game folder.", "OK"); return; }
-            Process.Start(new ProcessStartInfo(exe) { WorkingDirectory = HOSDKSettings.GamePath, UseShellExecute = true });
+            // with a mod manager profile, start the game the way the manager does: Doorstop pointed at the profile's BepInEx
+            string args = HOSDKSettings.DoorstopArguments();
+            Process.Start(new ProcessStartInfo(exe) { WorkingDirectory = HOSDKSettings.GamePath, UseShellExecute = true, Arguments = args });
+        }
+
+        /// <summary>Menu of mod manager profiles found on this PC; picking one sets the BepInEx folder.</summary>
+        private static void PickProfile()
+        {
+            var profiles = HOSDKSettings.FindProfiles();
+            var menu = new GenericMenu();
+            menu.AddItem(new GUIContent("Game folder (no mod manager)"), !HOSDKSettings.UsesExternalBepInEx, () => HOSDKSettings.BepInExOverride = "");
+            if (profiles.Count == 0) menu.AddDisabledItem(new GUIContent("No r2modman / Thunderstore / Gale profiles found"));
+            else menu.AddSeparator("");
+            foreach (var p in profiles)
+            {
+                string label = $"{p.Manager} ▸ {p.Game} ▸ {p.Name}{(p.HasPlugin ? "  (HandsOverSkins installed)" : "")}".Replace("/", "∕");
+                var path = p.BepInEx;
+                menu.AddItem(new GUIContent(label), string.Equals(HOSDKSettings.BepInExPath, path, System.StringComparison.OrdinalIgnoreCase),
+                    () => HOSDKSettings.BepInExOverride = path);
+            }
+            menu.AddSeparator("");
+            menu.AddItem(new GUIContent("Browse…"), false, () =>
+            {
+                var p = EditorUtility.OpenFolderPanel("BepInEx folder (or the profile folder that contains it)", HOSDKSettings.GamePath, "");
+                if (!string.IsNullOrEmpty(p)) HOSDKSettings.BepInExOverride = p;
+            });
+            menu.ShowAsContext();
         }
     }
 }
