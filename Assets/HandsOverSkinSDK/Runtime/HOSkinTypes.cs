@@ -224,6 +224,24 @@ namespace HandsOverSkinSDK
     }
 
     [Serializable]
+    public class HOMaterialVariant
+    {
+        [Tooltip("Shown in the log and the Workbench preview, e.g. 'Red', 'Winter'.")]
+        public string name = "Variant";
+        [Tooltip("Materials to replace in this variant. Materials not listed keep the skin's own.")]
+        public List<HOMaterialSwap> swaps = new List<HOMaterialSwap>();
+    }
+
+    [Serializable]
+    public class HOMaterialSwap
+    {
+        [Tooltip("One of the skin's own materials (as used by its renderers).")]
+        public Material from;
+        [Tooltip("The material to use instead in this variant.")]
+        public Material to;
+    }
+
+    [Serializable]
     public class HOBoneLink
     {
         [Tooltip("Exact name of a bone in your model.")] public string sourceBone;

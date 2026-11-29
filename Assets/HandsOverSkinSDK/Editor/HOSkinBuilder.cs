@@ -96,6 +96,9 @@ namespace HandsOverSkinSDK.Editor
                         if (m.ghostOverride != null) assets.Add(AssetDatabase.GetAssetPath(m.ghostOverride));
                         if (m.deadOverride != null) assets.Add(AssetDatabase.GetAssetPath(m.deadOverride));
                     }
+                    foreach (var v in s.materialVariants ?? new List<HOMaterialVariant>())
+                        foreach (var sw in v?.swaps ?? new List<HOMaterialSwap>())
+                            if (sw?.from != null && sw.to != null) assets.Add(AssetDatabase.GetAssetPath(sw.to));
                 }
                 AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
 
@@ -190,6 +193,14 @@ namespace HandsOverSkinSDK.Editor
                 materials.Add(o);
             }
 
+            var variants = new JArray();
+            foreach (var v in (s.materialVariants ?? new List<HOMaterialVariant>()).Where(v => v != null))
+            {
+                var swaps = new JArray(v.swaps.Where(sw => sw != null && sw.from != null && sw.to != null)
+                    .Select(sw => (object)new JObject { ["from"] = sw.from.name, ["to"] = AssetDatabase.GetAssetPath(sw.to).ToLowerInvariant() }).ToArray());
+                if (swaps.Count > 0) variants.Add(new JObject { ["name"] = string.IsNullOrWhiteSpace(v.name) ? $"Variant {variants.Count + 1}" : v.name, ["swaps"] = swaps });
+            }
+
             var names = new JObject();
             var descs = new JObject();
             foreach (var t in s.translations.Where(t => t != null && !string.IsNullOrWhiteSpace(t.localeCode)))
@@ -222,6 +233,8 @@ namespace HandsOverSkinSDK.Editor
                         ["followSkinHand"] = h.followSkinHand && s.followRig != null && s.followRig.bones.Count > 0,
                     }).ToArray()),
                 ["materials"] = materials,
+                ["materialVariants"] = variants,
+                ["variantsIncludeOriginal"] = s.variantsIncludeOriginal,
                 ["localizedNames"] = names,
                 ["localizedDescriptions"] = descs,
                 ["sdk"] = new JObject { ["unity"] = Application.unityVersion, ["builtUtc"] = DateTime.UtcNow.ToString("o") },

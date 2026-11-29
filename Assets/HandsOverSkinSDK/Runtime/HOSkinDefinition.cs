@@ -64,6 +64,12 @@ namespace HandsOverSkinSDK
         [Header("Materials")]
         public List<HOMaterialSettings> materials = new List<HOMaterialSettings>();
 
+        [Tooltip("Optional alternative material sets. When the skin is selected (and each match), one is picked at random; " +
+                 "every player sees the same pick.")]
+        public List<HOMaterialVariant> materialVariants = new List<HOMaterialVariant>();
+        [Tooltip("The skin's own materials are one of the random choices too.")]
+        public bool variantsIncludeOriginal = true;
+
         public static readonly Regex IdPattern = new Regex(@"^[a-z0-9][a-z0-9._-]{2,63}$");
 
         public IEnumerable<SkinnedMeshRenderer> AllRenderers =>

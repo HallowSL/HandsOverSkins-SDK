@@ -158,6 +158,28 @@ namespace HandsOverSkinSDK.Editor
             else if (d.followRig == null && d.jiggle != null && d.jiggle.Count > 0)
                 Warn("Jiggle chains only work on Follow Rig skins; they'll be ignored.", d);
 
+            // material variants
+            if (d.materialVariants != null && d.materialVariants.Count > 0)
+            {
+                var own = new HashSet<Material>(d.AllMaterials);
+                for (int vi = 0; vi < d.materialVariants.Count; vi++)
+                {
+                    var v = d.materialVariants[vi];
+                    if (v == null) continue;
+                    string vn = string.IsNullOrWhiteSpace(v.name) ? $"Variant {vi + 1}" : v.name;
+                    if (v.swaps == null || v.swaps.Count(sw => sw != null && sw.from != null && sw.to != null) == 0)
+                        Warn($"Material variant '{vn}' has no complete swaps (From and To); it will be left out.", d);
+                    foreach (var sw in v.swaps ?? new List<HOMaterialSwap>())
+                    {
+                        if (sw == null || sw.from == null) continue;
+                        if (!own.Contains(sw.from)) Warn($"Material variant '{vn}': '{sw.from.name}' isn't used by the skin's renderers, so swapping it does nothing.", sw.from);
+                        if (sw.to != null && sw.to.shader != null && !sw.to.shader.name.StartsWith("Universal Render Pipeline") && !sw.to.shader.name.Contains("/"))
+                            Info($"Material variant '{vn}': '{sw.to.name}' uses shader '{sw.to.shader.name}'; only URP and the game's shaders render in game.", sw.to);
+                    }
+                }
+                if (!d.variantsIncludeOriginal && d.materialVariants.Count(v => v != null && v.swaps != null && v.swaps.Any(sw => sw != null && sw.from != null && sw.to != null)) == 0)
+                    Warn("Variants Include Original is off but there are no usable variants: the skin's own materials are used.", d);
+            }
             return list;
         }
     }

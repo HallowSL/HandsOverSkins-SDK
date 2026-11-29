@@ -157,6 +157,7 @@ namespace HandsOverSkinSDK.Editor
             EditorGUILayout.PropertyField(so.FindProperty("skinPrefab"));
             EditorGUILayout.PropertyField(so.FindProperty("portrait"));
             HOHeldItemTools.DrawSection(_skin, so);
+            HOMaterialVariantTools.DrawSection(_skin, so);
             if (so.ApplyModifiedProperties()) _issues = HOSkinValidator.Validate(_skin);
 
             if (_skin.portrait != null)
