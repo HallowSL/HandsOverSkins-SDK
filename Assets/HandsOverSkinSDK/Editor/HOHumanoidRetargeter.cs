@@ -155,6 +155,11 @@ namespace HandsOverSkinSDK.Editor
                     // Jaw and eyes: the game's reference Avatar has no face bones either, so muscle posing sets them to
                     // Unity's "neutral" (jaw muscle 0) along axes guessed from the model, which drops the jaw open on many
                     // models (Minervamon: mouth hanging open at rest, and so in game). Keep the model's own face pose.
+                    // Neck and head: the same goes for the head's "neutral" on creatures (snouts, heads inside a hood or pelt):
+                    // posing the game's neck/head muscles tipped Gabumon's head back ~55°. Keep the model's own head angle
+                    // relative to its chest; the game's head motion is still applied on top in game.
+                    foreach (var nb in new[] { HumanBodyBones.Neck, HumanBodyBones.Head })
+                        if (srcHuman.TryGetValue(nb, out var nt)) handLocal.Add((nt, nt.localRotation));
                     foreach (var fb in new[] { HumanBodyBones.Jaw, HumanBodyBones.LeftEye, HumanBodyBones.RightEye })
                         if (srcHuman.TryGetValue(fb, out var face))
                             foreach (var t in face.GetComponentsInChildren<Transform>(true))
@@ -172,7 +177,7 @@ namespace HandsOverSkinSDK.Editor
                     }
                     catch (Exception e) { result.Log.Add("Muscle-space posing failed (" + e.Message + "), using bone directions."); }
                     foreach (var (t, r) in handLocal) t.localRotation = r;
-                    if (handLocal.Count > 0) result.Log.Add($"Kept the model's own arm, hand, finger, jaw and eye angles ({handLocal.Count} bones); arms aligned by direction.");
+                    if (handLocal.Count > 0) result.Log.Add($"Kept the model's own arm, hand, finger, neck, head, jaw and eye angles ({handLocal.Count} bones); arms aligned by direction.");
                 }
                 // HumanPose carries its own body facing, so re-check facing after posing.
                 float yaw2 = Vector3.SignedAngle(Facing(srcHuman), Facing(tgtHuman), Vector3.up);
@@ -537,6 +542,8 @@ namespace HandsOverSkinSDK.Editor
             {
                 var b = bone;
                 if (b == HumanBodyBones.Chest && !src.ContainsKey(b)) continue;
+                // the neck is often a stub on creatures (Gabumon: 3 cm), so lining it up with the game's tips the whole head
+                if (b == HumanBodyBones.Neck) continue;
                 if (!src.TryGetValue(b, out var sb) || !tgt.TryGetValue(b, out var tb)) continue;
                 var c = child;
                 if (!src.TryGetValue(c, out var sc) || !tgt.TryGetValue(c, out var tc)) continue;
