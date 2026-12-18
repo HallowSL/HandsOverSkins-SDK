@@ -101,9 +101,14 @@ namespace HandsOverSkinSDK.Editor
             def.skinId = authorSlug + "." + Regex.Replace(model.name.ToLowerInvariant(), "[^a-z0-9]+", "_").Trim('_');
 
             foreach (HOCharacter c in System.Enum.GetValues(typeof(HOCharacter)))
-                if (model.name.IndexOf(c.ToString(), System.StringComparison.OrdinalIgnoreCase) >= 0 ||
-                    (c == HOCharacter.Lucas && model.name.IndexOf("Lukas", System.StringComparison.OrdinalIgnoreCase) >= 0))
-                { def.character = c; break; }
+            {
+                bool match = c == HOCharacter.Cj
+                    // "cj" is short: only as its own word (SK_Cj_skin, CJ outfit), not inside other names
+                    ? Regex.IsMatch(model.name, @"(^|[^a-zA-Z])cj([^a-zA-Z]|$)", RegexOptions.IgnoreCase)
+                    : model.name.IndexOf(c.ToString(), System.StringComparison.OrdinalIgnoreCase) >= 0 ||
+                      (c == HOCharacter.Lucas && model.name.IndexOf("Lukas", System.StringComparison.OrdinalIgnoreCase) >= 0);
+                if (match) { def.character = c; break; }
+            }
 
             string path = AssetDatabase.GenerateUniqueAssetPath($"{folder}/{model.name}_Skin.asset");
             AssetDatabase.CreateAsset(def, path);

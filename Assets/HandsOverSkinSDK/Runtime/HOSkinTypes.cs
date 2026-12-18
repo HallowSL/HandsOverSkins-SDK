@@ -13,6 +13,7 @@ namespace HandsOverSkinSDK
         Lisa = 4,
         Livia = 5,
         Lucas = 6,
+        [InspectorName("CJ")] Cj = 7,   // added in the December 2026 update (same face rig as Lucas)
     }
 
     /// <summary>Mirror of Jaws.Characters.ESkinBodyPart (values match the game).</summary>

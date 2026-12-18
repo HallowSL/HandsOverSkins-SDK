@@ -88,14 +88,25 @@ namespace HandsOverSkinSDK.Editor
             Parse(File.ReadAllText(src), parsed);
             if (parsed.Count == 0) { message = "The dump contained no rigs."; return false; }
 
-            var outJson = new JObject();
+            // keep the rest poses (and any character the dump didn't have) from the current file: the dump only lists names
+            JObject current = null;
+            try { current = JObject.Parse(File.ReadAllText(Path.GetFullPath(DataPath))); } catch { }
+            var outJson = current ?? new JObject();
             foreach (var kv in parsed)
-                outJson[kv.Key.ToString()] = new JObject
+            {
+                var o = new JObject
                 {
                     ["prefab"] = kv.Value.Prefab,
                     ["defaultMeshes"] = new JArray(kv.Value.DefaultMeshes.ToArray()),
                     ["bones"] = new JArray(kv.Value.BonePaths.ToArray()),
                 };
+                if (current?[kv.Key.ToString()] is JObject old && old["rest"] != null)
+                {
+                    o["restFormat"] = old["restFormat"];
+                    o["rest"] = old["rest"];
+                }
+                outJson[kv.Key.ToString()] = o;
+            }
             File.WriteAllText(Path.GetFullPath(DataPath), outJson.ToString());
             AssetDatabase.ImportAsset(DataPath);
             Reload();
